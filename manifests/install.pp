@@ -92,7 +92,8 @@ class telegraf::install {
           release  => 'stable',
           repos    => 'main',
           key      => {
-            'name'   => 'influxdata-archive.key',
+            # newer apt ignores keyrings without .asc/.gpg extension
+            'name'   => 'influxdata-archive.asc',
             # server sends different timestamp for each request, which triggers corrective changes
             # source:  https://repos.influxdata.com/influxdata-archive.key
             'source' => 'puppet:///modules/telegraf/influxdata-archive.key',
